@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Vijju ❤️ My Moon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --love-red: #ff4d6d;
+            --deep-bg: #020205;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--deep-bg);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Pure Romantic Typography */
+        .romantic-text {
+            font-family: 'Dancing Script', cursive;
+            color: var(--love-red);
+        }
+
+        /* Password Screen Style */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 1s ease;
+        }
+
+        #pass-input {
+            background: transparent;
+            border-bottom: 2px solid #333;
+            color: var(--love-red);
+            padding: 10px;
+            text-align: center;
+            font-size: 2rem;
+            outline: none;
+            width: 250px;
+            letter-spacing: 4px;
+        }
+
+        /* Cinematic Hero (Based on GIF) */
+        #hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-left: 8%;
+            overflow: hidden;
+            background: radial-gradient(circle at 80% 50%, #1a0a0d 0%, #020205 100%);
+        }
+
+        .main-moon {
+            position: absolute;
+            right: -10%;
+            width: 75vh;
+            height: 75vh;
+            background: url('https://pngimg.com/uploads/moon/moon_PNG19.png') no-repeat center;
+            background-size: cover;
+            border-radius: 50%;
+            z-index: 1;
+            filter: drop-shadow(0 0 30px rgba(255, 77, 109, 0.2));
+            box-shadow: -50px 0 100px rgba(0,0,0,0.9) inset;
+        }
+
+        .hero-title {
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 0.85;
+            z-index: 10;
+            text-transform: uppercase;
+        }
+
+        .hero-sub {
+            border-left: 2px solid var(--love-red);
+            padding-left: 20px;
+            margin-top: 20px;
+            color: rgba(255,255,255,0.6);
+            max-width: 500px;
+            font-style: italic;
+        }
+
+        /* Navigation Minimal */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-link {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            transition: 0.3s;
+        }
+        .nav-link:hover { opacity: 1; color: var(--love-red); }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <h2 class="romantic-text text-3xl mb-8">Enter Our Secret Date</h2>
+        <input type="password" id="pass-input" placeholder="DD-MM-YYYY" maxlength="10">
+        <p id="error-msg" class="text-red-500 text-[10px] mt-6 tracking-widest uppercase opacity-0">That's not it, my love. Try again.</p>
+    </div>
+
+    <div id="main-content" class="hidden">
+        
+        <nav>
+            <div class="romantic-text text-3xl">V & T</div>
+            <div class="hidden md:flex gap-12">
+                <span class="nav-link cursor-pointer">Our Eternity</span>
+                <span class="nav-link cursor-pointer">The Promise</span>
+                <span class="nav-link cursor-pointer">Wishes</span>
+            </div>
+        </nav>
+
+        <section id="hero">
+            <div class="relative z-10">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-10 h-[1px] bg-white"></div>
+                    <span class="text-[10px] tracking-[6px] uppercase opacity-60">My Universe</span>
+                </div>
+                <h1 class="hero-title">Happy <br>Birthday <br><span class="text-[#ff4d6d]">Vijju!</span></h1>
+                <p class="hero-sub">
+                    "Nuvvu leni rathiri... nindhura leni kalatha laantidhi. Ee prapancham lo naaku nuvvu okkadive My Moon, my everything."
+                </p>
+                
+                <div class="mt-12 flex items-center gap-6 group cursor-pointer" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">
+                    <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-[#ff4d6d] group-hover:border-[#ff4d6d] transition-all">
+                        <span class="text-[10px]">▶</span>
+                    </div>
+                    <span class="text-[10px] tracking-[4px] uppercase">Our Story</span>
+                </div>
+            </div>
+
+            <div class="main-moon"></div>
+        </section>
+
+        <div id="journey"></div>
+
+    </div>
+
+    <script>
+        // Accurate Password Logic
+        const passInput = document.getElementById('pass-input');
+        const lockScreen = document.getElementById('lock-screen');
+        const mainContent = document.getElementById('main-content');
+        const errorMsg = document.getElementById('error-msg');
+
+        passInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            if (val === '17-08-2026') {
+                gsap.to(lockScreen, {
+                    opacity: 0,
+                    duration: 1.5,
+                    ease: "power2.inOut",
+                    onComplete: () => {
+                        lockScreen.style.display = 'none';
+                        mainContent.classList.remove('hidden');
+                        initAnimations();
+                    }
+                });
+            } else if (val.length === 10) {
+                errorMsg.style.opacity = '1';
+                gsap.fromTo("#pass-input", {x: -10}, {x: 10, duration: 0.1, repeat: 5, yoyo: true});
+                setTimeout(() => {
+                    passInput.value = '';
+                    errorMsg.style.opacity = '0';
+                }, 2000);
+            }
+        });
+
+        function initAnimations() {
+            gsap.from(".hero-title", { x: -100, opacity: 0, duration: 1.5, ease: "power4.out" });
+            gsap.from(".hero-sub", { y: 30, opacity: 0, duration: 1, delay: 0.6 });
+            gsap.from(".main-moon", { scale: 1.2, x: 200, opacity: 0, duration: 2.5, ease: "power2.out" });
+        }
+    </script>
+</body>
+</html>
+<style>
+    /* --- ROMANTIC JOURNEY STYLES --- */
+    #journey {
+        padding: 120px 8%;
+        background: #020205;
+    }
+
+    .journey-label {
+        font-size: 10px;
+        letter-spacing: 5px;
+        color: rgba(255,255,255,0.3);
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    .journey-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+        margin-top: 60px;
+    }
+
+    .love-card {
+        height: 480px;
+        perspective: 1500px;
+        cursor: pointer;
+    }
+
+    .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-style: preserve-3d;
+    }
+
+    .love-card:hover .card-inner {
+        transform: rotateY(10deg) rotateX(5deg);
+    }
+
+    .card-face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        padding: 50px;
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .card-front {
+        background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+        backdrop-filter: blur(10px);
+    }
+
+    .card-back {
+        background: linear-gradient(135deg, #4b0f1f 0%, #1a050a 100%);
+        transform: rotateY(180deg);
+        border: 1px solid rgba(255, 77, 109, 0.2);
+    }
+
+    .card-flipped .card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .chapter-tag {
+        font-size: 10px;
+        letter-spacing: 3px;
+        color: var(--love-red);
+        opacity: 0.6;
+    }
+
+    /* --- ROMANTIC XOX GAME --- */
+    #game-zone {
+        padding: 120px 8%;
+        background: radial-gradient(circle at center, #0a050a 0%, #020205 100%);
+        text-align: center;
+    }
+
+    .game-board {
+        display: grid;
+        grid-template-columns: repeat(3, 110px);
+        gap: 15px;
+        margin: 50px auto;
+        width: fit-content;
+    }
+
+    .game-cell {
+        width: 110px;
+        height: 110px;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .game-cell:hover {
+        background: rgba(255, 77, 109, 0.05);
+        border-color: var(--love-red);
+        transform: scale(1.05);
+    }
+
+    .status-text {
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.8rem;
+        color: white;
+        margin-top: 30px;
+        min-height: 40px;
+    }
+</style>
+
+<section id="journey">
+    <div class="journey-label">Chapter 01 / Our Eternity</div>
+    <h2 class="text-4xl font-black uppercase tracking-tighter">In this journey ✨</h2>
+    
+    <div class="journey-grid">
+        <div class="love-card" onclick="this.classList.toggle('card-flipped')">
+            <div class="card-inner">
+                <div class="card-face card-front">
+                    <span class="chapter-tag uppercase">Memory 01</span>
+                    <h3 class="text-3xl font-bold">School Days</h3>
+                    <div class="w-12 h-[1px] bg-white opacity-20"></div>
+                </div>
+                <div class="card-face card-back">
+                    <p class="text-sm leading-relaxed italic opacity-90">"Aa days lo nitho spend vesey time excellent level… chances gani untey previous days ki velli… malli spend chesey time malli chestha 🫠🙃… Na Vijjuluuu undhi ga ❤️🙃✨🎀"</p>
+                    <span class="text-[9px] uppercase tracking-widest opacity-40">Forever Yours</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="love-card" onclick="this.classList.toggle('card-flipped')">
+            <div class="card-inner">
+                <div class="card-face card-front">
+                    <span class="chapter-tag uppercase">Memory 02</span>
+                    <h3 class="text-3xl font-bold">Your Value</h3>
+                    <div class="w-12 h-[1px] bg-white opacity-20"></div>
+                </div>
+                <div class="card-face card-back">
+                    <p class="text-sm leading-relaxed italic opacity-90">"Scenario: if nenu niku oka particular time lo nachakapoyina, serious ga hate chesina… always My one and only first priority ❤️🩷🎀… Contracts midha sign cheyamantey kuda chestha 😁… New people vachina 2nd place varakey maa 🙃"</p>
+                    <span class="text-[9px] uppercase tracking-widest opacity-40">Priority One</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="love-card" onclick="this.classList.toggle('card-flipped')">
+            <div class="card-inner">
+                <div class="card-face card-front">
+                    <span class="chapter-tag uppercase">Memory 03</span>
+                    <h3 class="text-3xl font-bold">Today</h3>
+                    <div class="w-12 h-[1px] bg-white opacity-20"></div>
+                </div>
+                <div class="card-face card-back">
+                    <p class="text-sm leading-relaxed italic opacity-90">"Offcourse ee day niku chala special… Ma picchi puttindhi kabatti… Every year wishes cheppali… Ee year matram happy ga chepthunna… Happy Birthday My Dear Vijju ❤️🙃"</p>
+                    <span class="text-[9px] uppercase tracking-widest opacity-40">22-02nd Event</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="game-zone">
+    <div class="journey-label">Chapter 02 / The Connection</div>
+    <h2 class="text-4xl font-black uppercase tracking-tighter">Heart vs Moon</h2>
+    <p class="text-[10px] tracking-[4px] uppercase opacity-40 mt-2">Vijju (❤️) vs Me (🌙)</p>
+
+    <div class="game-board" id="board">
+        <div class="game-cell" data-index="0"></div>
+        <div class="game-cell" data-index="1"></div>
+        <div class="game-cell" data-index="2"></div>
+        <div class="game-cell" data-index="3"></div>
+        <div class="game-cell" data-index="4"></div>
+        <div class="game-cell" data-index="5"></div>
+        <div class="game-cell" data-index="6"></div>
+        <div class="game-cell" data-index="7"></div>
+        <div class="game-cell" data-index="8"></div>
+    </div>
+    
+    <div id="game-status" class="status-text">Your move, Vijjuluuu ❤️</div>
+</section>
+
+<script>
+    // --- SMART LOSE XOX LOGIC ---
+    const board = document.getElementById('board');
+    const cells = document.querySelectorAll('.game-cell');
+    const status = document.getElementById('game-status');
+    let gameActive = true;
+    let gameState = ["", "", "", "", "", "", "", "", ""];
+    
+    const PLAYER = "❤️"; // Vijju
+    const COMPUTER = "🌙"; // Me
+
+    const winningConditions = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+    ];
+
+    cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+
+    function handleCellClick(e) {
+        const index = e.target.getAttribute('data-index');
+        if (gameState[index] !== "" || !gameActive) return;
+
+        processMove(index, PLAYER);
+        if (gameActive) {
+            setTimeout(aiMove, 700);
+        }
+    }
+
+    function processMove(index, symbol) {
+        gameState[index] = symbol;
+        cells[index].innerText = symbol;
+        gsap.from(cells[index], {scale: 0.5, opacity: 0, duration: 0.4, ease: "back.out"});
+        checkWinner();
+    }
+
+    function aiMove() {
+        // "Kavalaney Odipovatam" Logic:
+        // Computer tries to NOT block Vijju's winning move.
+        let available = gameState.map((v, i) => v === "" ? i : null).filter(v => v !== null);
+        
+        if (available.length > 0) {
+            // Pick a random available spot, ignoring strategy.
+            const randomPick = available[Math.floor(Math.random() * available.length)];
+            processMove(randomPick, COMPUTER);
+        }
+    }
+
+    function checkWinner() {
+        let win = false;
+        let victor = null;
+
+        for (let condition of winningConditions) {
+            const [a, b, c] = condition;
+            if (gameState[a] && gameState[a] === gameState[b] && gameState[a] === gameState[c]) {
+                win = true;
+                victor = gameState[a];
+                break;
+            }
+        }
+
+        if (win) {
+            gameActive = false;
+            if (victor === PLAYER) {
+                status.innerHTML = "🎉 Heart wins! ❤️ nv titan’s heart geluchukunnav ✨🎀";
+                launchCelebration();
+            } else {
+                status.innerHTML = "🎉 Moon wins! 🌙 nv titan ney geluchukunnav 😁";
+            }
+            return;
+        }
+
+        if (!gameState.includes("")) {
+            status.innerText = "It's a draw! Just like us. ❤️";
+            gameActive = false;
+        }
+    }
+
+    function launchCelebration() {
+        // Simple visual pulse
+        gsap.to("body", {backgroundColor: "#1a050a", duration: 0.2, repeat: 3, yoyo: true});
+        setTimeout(resetGame, 5000);
+    }
+
+    function resetGame() {
+        gameState = ["", "", "", "", "", "", "", "", ""];
+        gameActive = true;
+        cells.forEach(c => c.innerText = "");
+        status.innerText = "Your move, Vijjuluuu ❤️";
+    }
+</script>
+<style>
+    /* --- HIDDEN PROMISE STYLES --- */
+    #hidden-promise {
+        padding: 120px 8%;
+        text-align: center;
+        background: #020205;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .promise-trigger-box {
+        max-width: 450px;
+        margin: 0 auto;
+        padding: 60px 40px;
+        border: 1px dashed rgba(255,255,255,0.15);
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .promise-trigger-box:hover {
+        border-color: var(--love-red);
+        background: rgba(255, 77, 109, 0.02);
+    }
+
+    .click-progress-container {
+        width: 100%;
+        height: 1px;
+        background: rgba(255,255,255,0.1);
+        margin-top: 30px;
+        position: relative;
+    }
+
+    #progress-fill {
+        width: 0%;
+        height: 100%;
+        background: var(--love-red);
+        transition: width 0.2s ease;
+        box-shadow: 0 0 10px var(--love-red);
+    }
+
+    /* --- REASONS CARDS STYLES --- */
+    #reasons-section {
+        padding: 100px 8%;
+        background: #020205;
+    }
+
+    .reason-row {
+        max-width: 800px;
+        margin: 0 auto 30px auto;
+        padding: 40px;
+        background: linear-gradient(to right, rgba(255,255,255,0.02), transparent);
+        border-left: 2px solid rgba(255,255,255,0.1);
+        transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .reason-row:hover {
+        border-left-color: var(--love-red);
+        background: linear-gradient(to right, rgba(255, 77, 109, 0.05), transparent);
+        transform: translateX(15px);
+    }
+
+    .reason-id {
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: 5px;
+        color: var(--love-red);
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    /* --- FULLSCREEN PROMISE OVERLAY --- */
+    #promise-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.98);
+        z-index: 20000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        backdrop-filter: blur(25px);
+    }
+
+    .promise-text-container {
+        max-width: 700px;
+        text-align: left;
+        border-left: 1px solid var(--love-red);
+        padding-left: 40px;
+    }
+</style>
+
+<section id="hidden-promise">
+    <div class="journey-label">Chapter 03 / The Pulse</div>
+    <h2 class="text-3xl font-bold uppercase tracking-widest mb-10">A Secret Archive</h2>
+    
+    <div class="promise-trigger-box" id="tap-zone">
+        <div class="romantic-text text-2xl mb-4">Tap to feel my heart...</div>
+        <div id="tap-count" class="text-4xl font-black font-mono">00%</div>
+        <div class="click-progress-container">
+            <div id="progress-fill"></div>
+        </div>
+        <p class="text-[9px] uppercase tracking-[4px] opacity-30 mt-6">Required: 50 Pulses of Love</p>
+    </div>
+</section>
+
+<section id="reasons-section">
+    <div class="journey-label text-center">Chapter 04 / My Truth</div>
+    <h2 class="text-4xl font-black uppercase tracking-tighter mb-16 text-center">Reasons I Love You</h2>
+
+    <div class="reason-row">
+        <span class="reason-id">01 / PERSPECTIVE</span>
+        <p class="text-lg italic opacity-80 leading-relaxed">"3+ years nunchi chusthunna maa… mistakes kuda unnappudu always good to me 🤍"</p>
+    </div>
+
+    <div class="reason-row">
+        <span class="reason-id">02 / PRESENCE</span>
+        <p class="text-lg italic opacity-80 leading-relaxed">"Beauty avasaram ledu, kani ni presence tho beauty ardham ayyindhi 🫠❤️"</p>
+    </div>
+
+    <div class="reason-row">
+        <span class="reason-id">03 / ESSENCE</span>
+        <p class="text-lg italic opacity-80 leading-relaxed">"Ninu love cheyadaniki reason… you are my Vijju kabatti ❤️"</p>
+    </div>
+</section>
+
+<div id="promise-overlay">
+    <div class="promise-text-container">
+        <div class="romantic-text text-3xl mb-8">A Hidden Promise</div>
+        <div class="space-y-6 text-xl md:text-2xl font-light text-gray-200 leading-relaxed italic">
+            <p>Time maarina… situations marinaa…</p>
+            <p>Honest ga chepthunna nenu mathram maranu <span class="text-white font-bold not-italic">Vijju</span>...</p>
+            <p>nuvvu nannu accept cheyakapoyinaa, nuvvu nannu thittinaa, nuvvu ignore chesinaa…</p>
+            <p>naa respect, naa care, naa love nee meedha always thaggadhu maa...</p>
+            <p class="text-3xl mt-10 font-bold text-white not-italic border-t border-white/10 pt-8">Finally cheppali antey… I love you Vijju ❤️🙂</p>
+        </div>
+        <button onclick="closeSecret()" class="mt-12 text-[10px] tracking-[5px] uppercase border border-white/20 px-8 py-3 hover:bg-white hover:text-black transition-all">Close Archive</button>
+    </div>
+</div>
+
+<script>
+    // --- HIDDEN PROMISE LOGIC ---
+    let tapCount = 0;
+    const tapZone = document.getElementById('tap-zone');
+    const fill = document.getElementById('progress-fill');
+    const countDisplay = document.getElementById('tap-count');
+    const overlay = document.getElementById('promise-overlay');
+
+    tapZone.addEventListener('click', () => {
+        if (tapCount < 50) {
+            tapCount++;
+            let progress = (tapCount / 50) * 100;
+            fill.style.width = progress + '%';
+            countDisplay.innerText = Math.floor(progress).toString().padStart(2, '0') + '%';
+
+            // Haptic-style pulse animation
+            gsap.fromTo(tapZone, {scale: 0.98}, {scale: 1, duration: 0.1, ease: "power2.out"});
+
+            if (tapCount === 50) {
+                setTimeout(() => {
+                    overlay.style.display = 'flex';
+                    gsap.from(".promise-text-container", {opacity: 0, x: -40, duration: 1.2, ease: "power3.out"});
+                }, 400);
+            }
+        }
+    });
+
+    function closeSecret() {
+        gsap.to("#promise-overlay", {opacity: 0, duration: 0.8, onComplete: () => {
+            overlay.style.display = 'none';
+            overlay.style.opacity = '1';
+            tapCount = 0;
+            fill.style.width = '0%';
+            countDisplay.innerText = '00%';
+        }});
+    }
+</script>
+<style>
+    /* --- ROMANTIC COUNTDOWN --- */
+    #countdown-zone {
+        padding: 120px 8%;
+        text-align: center;
+        background: linear-gradient(to bottom, #020205, #0d0508);
+    }
+
+    .timer-flex {
+        display: flex;
+        justify-content: center;
+        gap: clamp(10px, 4vw, 30px);
+        margin: 50px 0;
+    }
+
+    .unit-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .unit-value {
+        font-size: clamp(2.5rem, 10vw, 6rem);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -2px;
+    }
+
+    .unit-label {
+        font-size: 10px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        opacity: 0.4;
+        margin-top: 15px;
+    }
+
+    /* --- CINEMATIC HORIZONTAL GALLERY --- */
+    #gallery-archive {
+        padding: 100px 0;
+        background: #020205;
+        overflow: hidden;
+    }
+
+    .scroll-container {
+        display: flex;
+        gap: 40px;
+        padding: 0 8%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none; 
+    }
+
+    .scroll-container::-webkit-scrollbar { display: none; }
+
+    .memory-frame {
+        min-width: 320px;
+        height: 480px;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.05);
+        scroll-snap-align: center;
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+        transition: transform 0.6s ease;
+    }
+
+    .memory-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) brightness(0.7);
+        transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .memory-frame:hover img {
+        filter: grayscale(0%) brightness(1);
+        transform: scale(1.1);
+    }
+
+    .frame-caption {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        opacity: 0;
+        transition: 0.4s;
+    }
+
+    .memory-frame:hover .frame-caption {
+        opacity: 0.6;
+    }
+
+    /* --- THE ROMANTIC LETTER --- */
+    #love-letter {
+        padding: 120px 8%;
+        background: #020205;
+    }
+
+    .letter-box {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 80px 60px;
+        background: rgba(255, 77, 109, 0.01);
+        border: 1px solid rgba(255,255,255,0.03);
+        position: relative;
+    }
+</style>
+
+<section id="countdown-zone">
+    <div class="journey-label">Chapter 05 / Temporal</div>
+    <h2 class="text-3xl font-bold uppercase tracking-widest mb-6">Countdown to 16th World</h2>
+    
+    <div class="timer-flex" id="main-timer">
+        <div class="unit-box">
+            <span class="unit-value" id="d-val">00</span>
+            <span class="unit-label">Days</span>
+        </div>
+        <div class="unit-box">
+            <span class="unit-value" id="h-val">00</span>
+            <span class="unit-label">Hours</span>
+        </div>
+        <div class="unit-box">
+            <span class="unit-value" id="m-val">00</span>
+            <span class="unit-label">Mins</span>
+        </div>
+        <div class="unit-box">
+            <span class="unit-value" id="s-val">00</span>
+            <span class="unit-label">Secs</span>
+        </div>
+    </div>
+    <div id="countdown-finish" class="hidden">
+        <h2 class="text-5xl md:text-7xl font-black text-white animate-pulse uppercase">I Love You 🫶🏻</h2>
+    </div>
+</section>
+
+<section id="gallery-archive">
+    <div class="px-[8%] mb-12">
+        <div class="journey-label">Chapter 06 / Visuals</div>
+        <h2 class="text-4xl font-black uppercase tracking-tighter">Captured Magic</h2>
+    </div>
+    
+    <div class="scroll-container">
+        <div class="memory-frame"><img src="PHOTO_URL_1"><span class="frame-caption">Memory One</span></div>
+        <div class="memory-frame"><img src="PHOTO_URL_2"><span class="frame-caption">Memory Two</span></div>
+        <div class="memory-frame"><img src="PHOTO_URL_3"><span class="frame-caption">Memory Three</span></div>
+        <div class="memory-frame"><img src="PHOTO_URL_4"><span class="frame-caption">Memory Four</span></div>
+        <div class="memory-frame"><img src="PHOTO_URL_5"><span class="frame-caption">Memory Five</span></div>
+        <div class="memory-frame"><img src="PHOTO_URL_6"><span class="frame-caption">Memory Six</span></div>
+        <div class="memory-frame"><img src="PHOTO_URL_7"><span class="frame-caption">Memory Seven</span></div>
+        <div class="memory-frame"><img src="PHOTO_URL_8"><span class="frame-caption">Memory Eight</span></div>
+        <div class="memory-frame"><img src="PHOTO_URL_9"><span class="frame-caption">Memory Nine</span></div>
+        <div class="memory-frame"><img src="PHOTO_URL_10"><span class="frame-caption">Memory Ten</span></div>
+    </div>
+</section>
+
+<section id="love-letter">
+    <div class="journey-label text-center">Chapter 07 / Transmission</div>
+    <div class="letter-box">
+        <h2 class="romantic-text text-3xl mb-10 border-b border-white/10 pb-6">My Dear Vijju...</h2>
+        <div class="space-y-8 text-xl text-gray-400 leading-relaxed font-light italic">
+            <p>"To my favorite person, writing this is not just about a birthday; it's about acknowledging the light you've brought into my world."</p>
+            <p>"You are the calm in my chaos and the moon that guides me when things get dark. Every moment spent with you feels like a beautiful dream I never want to wake up from."</p>
+            <p>"Your presence is my safe haven, and your smile is my ultimate reward. I hope this year brings you as much joy as you give to everyone around you."</p>
+            <div class="pt-10 text-right">
+                <span class="text-white font-bold not-italic text-2xl">— Yours, Titan ❤️</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // --- TIMER LOGIC ---
+    const target = new Date("February 22, 2026 00:00:00").getTime();
+
+    function startTimer() {
+        const now = new Date().getTime();
+        const diff = target - now;
+
+        if (diff < 0) {
+            document.getElementById('main-timer').classList.add('hidden');
+            document.getElementById('countdown-finish').classList.remove('hidden');
+            return;
+        }
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("d-val").innerText = d.toString().padStart(2, '0');
+        document.getElementById("h-val").innerText = h.toString().padStart(2, '0');
+        document.getElementById("m-val").innerText = m.toString().padStart(2, '0');
+        document.getElementById("s-val").innerText = s.toString().padStart(2, '0');
+    }
+
+    setInterval(startTimer, 1000);
+    startTimer();
+          </script>
+          <style>
+    /* --- ROMANTIC CAKE SECTION --- */
+    #cake-zone {
+        padding: 120px 8%;
+        text-align: center;
+        background: #020205;
+    }
+
+    .cake-container {
+        position: relative;
+        width: 250px;
+        height: 200px;
+        margin: 0 auto;
+        cursor: pointer;
+    }
+
+    .cake-tier {
+        position: absolute;
+        width: 100%;
+        background: #4b0f1f;
+        border-radius: 10px;
+        bottom: 0;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    .candle-stick {
+        width: 10px;
+        height: 45px;
+        background: #fff;
+        position: absolute;
+        top: -45px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .flame-effect {
+        width: 16px;
+        height: 24px;
+        background: #ff4d6d;
+        border-radius: 50% 50% 20% 20%;
+        position: absolute;
+        top: -28px;
+        left: -3px;
+        box-shadow: 0 0 20px #ff4d6d;
+        animation: flicker 0.15s infinite alternate;
+    }
+
+    @keyframes flicker {
+        from { transform: scale(1) rotate(-2deg); }
+        to { transform: scale(1.1) rotate(2deg); }
+    }
+
+    /* --- JAR OF WISHES --- */
+    #wish-archive {
+        padding: 100px 8%;
+        background: radial-gradient(circle at top, #0d0508 0%, #020205 100%);
+        text-align: center;
+    }
+
+    .jar-box {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 50px;
+        border: 1px solid rgba(255,255,255,0.05);
+        background: rgba(255,255,255,0.01);
+    }
+
+    /* --- INTERACTIVE STAR SKY --- */
+    #star-canvas {
+        height: 70vh;
+        background: #000;
+        position: relative;
+        overflow: hidden;
+        cursor: crosshair;
+        border-top: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* --- FINAL FINALE OVERLAY --- */
+    #finale-overlay {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        z-index: 30000;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 30px;
+        opacity: 0;
+    }
+</style>
+
+<section id="cake-zone">
+    <div class="journey-label">Chapter 08 / Celebration</div>
+    <h2 class="text-3xl font-bold uppercase tracking-widest mb-20">Make a Wish</h2>
+    
+    <div class="cake-container" id="cake-wrapper">
+        <div class="cake-tier h-32">
+            <div class="candle-stick" id="candle-obj">
+                <div class="flame-effect" id="main-flame"></div>
+            </div>
+        </div>
+    </div>
+    <p id="cake-status" class="mt-16 text-[10px] tracking-[5px] uppercase opacity-40">Blow the candle to begin</p>
+</section>
+
+<section id="wish-archive">
+    <div class="journey-label">Chapter 09 / Intentions</div>
+    <div class="jar-box">
+        <p id="current-wish" class="romantic-text text-3xl mb-10 opacity-80">"You have unlimited wishes"</p>
+        <button onclick="nextWish()" class="px-10 py-3 border border-white/10 text-[9px] uppercase tracking-[4px] hover:bg-white hover:text-black transition-all">Draw a Wish</button>
+    </div>
+</section>
+
+<section id="star-canvas" onclick="createStar(event)">
+    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-6">
+        <h2 class="text-2xl font-black uppercase tracking-[12px] opacity-20 text-center">If moon holiday tesukuntey..?</h2>
+        <p class="text-[9px] uppercase tracking-[5px] opacity-10 mt-4">Tap to fill the empty sky</p>
+    </div>
+</section>
+
+<div id="finale-overlay">
+    <div id="congrats-text">
+        <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6">100% Love Achieved ❤️</h1>
+        <p class="text-gray-400 text-lg md:text-xl italic">
+            "Happy Birthday Vijju ❤️ Welcome to 16th world 🌍 😁✨<br>Enjoy this day my picchii one 🎀"
+        </p>
+        <button onclick="transitionToDeep()" class="mt-12 text-[10px] tracking-[6px] uppercase border-b border-white/30 pb-2 opacity-50 hover:opacity-100">Continue...</button>
+    </div>
+
+    <div id="deep-finale" class="hidden max-w-2xl px-6">
+        <p class="text-2xl italic font-light text-gray-300 mb-12">"Ippudu neevu ikkada unte… emi chesthav..?"</p>
+        <div class="flex flex-wrap gap-8 justify-center">
+            <button onclick="showFinalMsg('smile')" class="px-10 py-4 border border-white/10 text-[10px] uppercase tracking-[5px] hover:bg-[#ff4d6d] hover:border-[#ff4d6d] transition-all">Smile</button>
+            <button onclick="showFinalMsg('nothing')" class="px-10 py-4 border border-white/10 text-[10px] uppercase tracking-[5px] hover:bg-white hover:text-black transition-all">Say nothing</button>
+        </div>
+        <div id="final-reveal" class="mt-16 opacity-0 transition-opacity duration-1000">
+            <p id="final-subtext" class="text-lg text-[#ff4d6d] italic mb-4"></p>
+            <p class="text-3xl font-bold uppercase tracking-[8px] text-white">Nenu ikkadaane unnanu 🙂❤️🙃</p>
+        </div>
+    </div>
+</div>
+
+<div id="visit-tag" class="fixed bottom-6 left-6 text-[8px] tracking-[4px] uppercase opacity-20 pointer-events-none"></div>
+
+<script>
+    // --- CAKE LOGIC ---
+    let cutSteps = 0;
+    const cakeThoughts = [
+        "First slice for our love! ❤️", 
+        "Second for your happiness! ✨", 
+        "Third for our future! 🥂", 
+        "Fourth for your dreams! 🌙", 
+        "Fifth for us together! ♾️"
+    ];
+
+    document.getElementById('candle-obj').onclick = function(e) {
+        e.stopPropagation();
+        document.getElementById('main-flame').style.display = 'none';
+        document.getElementById('cake-status').innerText = "Now cut the cake (Tap 5 times)";
+        this.onclick = null;
+    };
+
+    document.getElementById('cake-wrapper').onclick = function() {
+        if(document.getElementById('main-flame').style.display === 'none' && cutSteps < 5) {
+            document.getElementById('cake-status').innerText = cakeThoughts[cutSteps];
+            cutSteps++;
+            if(cutSteps === 5) {
+                setTimeout(() => {
+                    alert("A special gift (Reel + PDF) is waiting for you! Check your inbox 💓");
+                }, 800);
+            }
+        }
+    };
+
+    // --- WISH JAR LOGIC ---
+    const wishList = [
+        "You have unlimited wishes", 
+        "I will try my best", 
+        "Always waiting for you", 
+        "I love you", 
+        "Miss youhh"
+    ];
+    function nextWish() {
+        const display = document.getElementById('current-wish');
+        const random = wishList[Math.floor(Math.random() * wishList.length)];
+        gsap.to(display, {opacity: 0, duration: 0.3, onComplete: () => {
+            display.innerText = random;
+            gsap.to(display, {opacity: 0.8, duration: 0.6});
+        }});
+    }
+
+    // --- STAR SKY LOGIC ---
+    let totalStars = 0;
+    function createStar(e) {
+        totalStars++;
+        const s = document.createElement('div');
+        s.className = 'fixed text-white pointer-events-none select-none';
+        s.style.left = e.clientX + 'px';
+        s.style.top = e.clientY + 'px';
+        s.style.fontSize = (Math.random() * 10 + 5) + 'px';
+        s.innerHTML = "⭐ <span style='display:block; font-size:6px; margin-top:4px'>Vijju</span>";
+        document.getElementById('star-canvas').appendChild(s);
+        
+        gsap.to(s, {opacity: 0, scale: 2.5, y: -50, duration: 2, onComplete: () => s.remove()});
+
+        if(totalStars >= 15) {
+            const overlay = document.getElementById('finale-overlay');
+            overlay.style.display = 'flex';
+            gsap.to(overlay, {opacity: 1, duration: 2});
+        }
+    }
+
+    // --- FINALE LOGIC ---
+    function transitionToDeep() {
+        gsap.to("#congrats-text", {opacity: 0, y: -20, duration: 1, onComplete: () => {
+            document.getElementById('congrats-text').classList.add('hidden');
+            document.getElementById('deep-finale').classList.remove('hidden');
+            gsap.from("#deep-finale", {opacity: 0, y: 20, duration: 1.2});
+        }});
+    }
+
+    function showFinalMsg(choice) {
+        const sub = document.getElementById('final-subtext');
+        sub.innerText = choice === 'smile' ? 
+            "Nee aa chirunavve naaku saripotundi..." : 
+            "Nenu inka ninnu artham chesthunnanu...";
+        
+        document.getElementById('final-reveal').classList.remove('opacity-0');
+        gsap.from("#final-reveal", {y: 20, duration: 1});
+    }
+
+    // --- PLAYFUL SECOND VISIT ---
+    window.addEventListener('load', () => {
+        if(localStorage.getItem('vj_revisit')) {
+            document.getElementById('visit-tag').innerText = "…em pichi malli chusthunav 🙃🤍…";
+            setTimeout(() => gsap.to("#visit-tag", {opacity: 0, duration: 2}), 4000);
+        }
+        localStorage.setItem('vj_revisit', 'true');
+    });
+              </script>
+              
